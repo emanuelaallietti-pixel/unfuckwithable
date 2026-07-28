@@ -1,0 +1,398 @@
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNFUCKWITHABLE — Emanuela Allietti</title>
+<meta name="description" content="Coaching per donne pronte a riprendersi la propria vita. Sito, social e contatti di Emanuela Allietti.">
+<meta name="theme-color" content="#c4906a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --warm-white:#fdf9f6;
+    --greige:#e8e0d5;
+    --blush:#f2ddd8;
+    --rose-gold:#c4906a;
+    --taupe:#9a6b70;
+    --ink:#35271f;
+    --ink-soft:#6b5850;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    min-height:100vh;
+    background:linear-gradient(160deg,var(--warm-white) 0%,var(--blush) 55%,var(--greige) 100%);
+    font-family:'DM Sans',sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+  }
+
+  .page{
+    width:100%;
+    max-width:440px;
+    padding:52px 22px 34px;
+  }
+
+  a{ text-decoration:none; color:inherit; }
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--rose-gold);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .badge{
+    width:54px; height:54px;
+    margin:0 auto 16px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--blush), var(--warm-white));
+    border:1.5px solid var(--rose-gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic; font-weight:600;
+    font-size:1.55rem;
+    color:var(--rose-gold);
+    animation:rise .6s ease both;
+  }
+
+  .wordmark{
+    position:relative;
+    text-align:center;
+    font-family:'Cormorant Garamond',serif;
+    font-weight:600;
+    font-size:clamp(2.15rem, 9.2vw, 3rem);
+    letter-spacing:0.02em;
+    margin:0;
+    animation:rise .6s ease .08s both;
+  }
+
+  .swipe{
+    display:block;
+    width:64%;
+    max-width:220px;
+    margin:2px auto 0;
+    height:16px;
+  }
+  .swipe path{
+    fill:none;
+    stroke:var(--rose-gold);
+    stroke-width:6;
+    stroke-linecap:round;
+    stroke-dasharray:230;
+    stroke-dashoffset:230;
+    animation:draw 1s ease .45s forwards;
+  }
+
+  .tagline{
+    text-align:center;
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:1.12rem;
+    color:var(--taupe);
+    margin:10px 0 6px;
+    animation:rise .6s ease .16s both;
+  }
+
+  .subhead{
+    text-align:center;
+    font-size:0.92rem;
+    line-height:1.55;
+    color:var(--ink-soft);
+    max-width:300px;
+    margin:0 auto 30px;
+    animation:rise .6s ease .22s both;
+  }
+
+  .eyebrow{
+    font-size:0.68rem;
+    font-weight:700;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--taupe);
+    margin:26px 2px 10px;
+    animation:rise .5s ease both;
+  }
+
+  .btn-primary{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    background:var(--rose-gold);
+    color:var(--warm-white);
+    font-weight:600;
+    font-size:0.98rem;
+    padding:17px 18px;
+    border-radius:22px 6px 22px 6px;
+    box-shadow:0 10px 22px rgba(196,144,106,0.38);
+    transition:transform .15s ease, box-shadow .15s ease;
+    animation:rise .6s ease .28s both;
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 26px rgba(196,144,106,0.45); }
+  .btn-primary:active{ transform:translateY(0) scale(.98); }
+  .btn-primary svg{ width:19px; height:19px; flex-shrink:0; }
+
+  .stack{ display:flex; flex-direction:column; gap:10px; }
+
+  .btn-secondary{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:rgba(255,255,255,0.55);
+    border:1px solid rgba(154,107,112,0.25);
+    border-radius:6px 20px 6px 20px;
+    padding:13px 16px;
+    transition:transform .15s ease, background .15s ease;
+    animation:rise .5s ease both;
+  }
+  .btn-secondary:nth-of-type(1){ animation-delay:.34s; }
+  .btn-secondary:nth-of-type(2){ animation-delay:.4s; }
+  .btn-secondary:hover{ background:rgba(255,255,255,0.85); transform:translateY(-1px); }
+  .btn-secondary:active{ transform:scale(.98); }
+
+  .icon-circle{
+    width:38px; height:38px;
+    border-radius:50%;
+    background:var(--blush);
+    color:var(--taupe);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .icon-circle svg{ width:18px; height:18px; }
+
+  .btn-secondary .text{ display:flex; flex-direction:column; }
+  .btn-secondary .text strong{ font-size:0.9rem; font-weight:600; color:var(--ink); }
+  .btn-secondary .text small{ font-size:0.76rem; color:var(--ink-soft); margin-top:1px; }
+
+  .tiles{ display:flex; gap:10px; }
+  .tile{
+    flex:1;
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    background:rgba(255,255,255,0.5);
+    border:1px solid rgba(154,107,112,0.22);
+    border-radius:16px;
+    padding:16px 6px;
+    transition:transform .15s ease, background .15s ease;
+    animation:rise .5s ease both;
+  }
+  .tile:nth-of-type(1){ animation-delay:.46s; }
+  .tile:nth-of-type(2){ animation-delay:.5s; }
+  .tile:nth-of-type(3){ animation-delay:.54s; }
+  .tile:hover{ background:rgba(255,255,255,0.85); transform:translateY(-2px); }
+  .tile:active{ transform:scale(.96); }
+  .tile svg{ width:20px; height:20px; color:var(--taupe); }
+  .tile .f-glyph{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic; font-weight:600;
+    font-size:1.3rem; color:var(--taupe);
+    line-height:1;
+  }
+  .tile span{ font-size:0.74rem; font-weight:600; color:var(--ink); }
+
+  .text-link{
+    display:block;
+    text-align:center;
+    margin-top:28px;
+    font-size:0.82rem;
+    font-weight:500;
+    color:var(--taupe);
+    text-decoration:underline;
+    text-underline-offset:3px;
+    animation:rise .5s ease .58s both;
+  }
+  .text-link:hover{ color:var(--rose-gold); }
+
+  .qr-block{
+    margin-top:32px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+    animation:rise .5s ease .64s both;
+  }
+  .qr-block img{
+    width:168px; height:168px;
+    border-radius:14px;
+    border:1px solid rgba(154,107,112,0.25);
+    background:var(--warm-white);
+    padding:10px;
+  }
+  .qr-caption{
+    font-size:0.76rem;
+    color:var(--ink-soft);
+    text-align:center;
+    max-width:260px;
+    margin:0;
+    line-height:1.5;
+  }
+  .copy-btn{
+    font-family:'DM Sans',sans-serif;
+    font-size:0.78rem;
+    font-weight:600;
+    color:var(--taupe);
+    background:transparent;
+    border:1px solid rgba(154,107,112,0.35);
+    border-radius:999px;
+    padding:8px 18px;
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease;
+  }
+  .copy-btn:hover{ background:rgba(154,107,112,0.1); }
+  .copy-btn:active{ transform:scale(.97); }
+
+  footer{
+    text-align:center;
+    margin-top:36px;
+    font-size:0.7rem;
+    color:var(--ink-soft);
+    opacity:0.7;
+    animation:rise .5s ease .62s both;
+  }
+
+  @keyframes rise{
+    from{ opacity:0; transform:translateY(10px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  @keyframes draw{
+    to{ stroke-dashoffset:0; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+    .swipe path{ stroke-dashoffset:0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="badge">E</div>
+
+  <h1 class="wordmark">
+    UNFUCKWITHABLE
+    <svg class="swipe" viewBox="0 0 220 16">
+      <path d="M4 10 Q 55 2, 110 9 T 216 7"/>
+    </svg>
+  </h1>
+
+  <p class="tagline">Fatto è meglio che perfetto.</p>
+  <p class="subhead">Coaching per donne pronte a riprendersi la propria vita.</p>
+
+  <a class="btn-primary" href="https://emanuela-allietti.github.io" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M3 12h18M12 3c2.4 2.5 3.8 5.6 3.8 9s-1.4 6.5-3.8 9c-2.4-2.5-3.8-5.6-3.8-9s1.4-6.5 3.8-9z"/>
+    </svg>
+    Esplora il sito UNFUCKWITHABLE
+  </a>
+
+  <div class="eyebrow">Passa all'azione</div>
+  <div class="stack">
+
+    <a class="btn-secondary" href="https://calendly.com/msbcoaching26" target="_blank" rel="noopener">
+      <span class="icon-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4.5" width="18" height="16" rx="2.2"/>
+          <line x1="3" y1="9.5" x2="21" y2="9.5"/>
+          <line x1="8" y1="2.5" x2="8" y2="6.5"/>
+          <line x1="16" y1="2.5" x2="16" y2="6.5"/>
+        </svg>
+      </span>
+      <span class="text">
+        <strong>Prenota una chiamata</strong>
+        <small>20 minuti, senza impegno</small>
+      </span>
+    </a>
+
+    <a class="btn-secondary" href="https://wa.me/393518332521" target="_blank" rel="noopener">
+      <span class="icon-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.4 8.4 0 0 1-8.4 8.4 8.3 8.3 0 0 1-3.9-.95L3 21l2.1-5.5a8.3 8.3 0 0 1-1-4A8.4 8.4 0 0 1 12.6 3a8.4 8.4 0 0 1 8.4 8.5z"/>
+        </svg>
+      </span>
+      <span class="text">
+        <strong>Scrivimi su WhatsApp</strong>
+        <small>Ti rispondo io, in prima persona</small>
+      </span>
+    </a>
+
+  </div>
+
+  <div class="eyebrow">Prenditi cura di te</div>
+  <div class="stack">
+    <a class="btn-secondary" href="https://www.chogangroupspa.com/registration_consultant/EM55CA" target="_blank" rel="noopener">
+      <span class="icon-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.8 4.6L18 9.5l-4.2 1.9L12 16l-1.8-4.6L6 9.5l4.2-1.9L12 3z"/>
+          <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>
+        </svg>
+      </span>
+      <span class="text">
+        <strong>Prodotti Beauty</strong>
+        <small>Per sentirti ancora più unfuckwithable</small>
+      </span>
+    </a>
+  </div>
+
+  <div class="eyebrow">Seguimi</div>
+  <div class="tiles">
+
+    <a class="tile" href="https://www.instagram.com/emanuela_allietti/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5"/>
+        <circle cx="12" cy="12" r="4.2"/>
+        <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/>
+      </svg>
+      <span>Instagram</span>
+    </a>
+
+    <a class="tile" href="https://www.tiktok.com/@emanuela.allietti" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l11-2.2V15"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="17" cy="15" r="3"/>
+      </svg>
+      <span>TikTok</span>
+    </a>
+
+    <a class="tile" href="https://www.facebook.com/share/1EWdz6HcX2/" target="_blank" rel="noopener">
+      <span class="f-glyph">f</span>
+      <span>Facebook</span>
+    </a>
+
+  </div>
+
+  <a class="text-link" href="https://www.novavista.it/Emanuela.Allietti.Coach" target="_blank" rel="noopener">
+    Il mio profilo su NovaVista Coach →
+  </a>
+
+  <div class="qr-block">
+    <img id="qr" alt="QR code di questa pagina" width="168" height="168">
+    <p class="qr-caption">Inquadra il QR per aprire questa pagina — stampalo o portalo con te.</p>
+    <button class="copy-btn" id="copyBtn" type="button">Copia il link della pagina</button>
+  </div>
+
+  <footer>© 2026 UNFUCKWITHABLE — Emanuela Allietti</footer>
+
+</div>
+
+<script>
+  var pageUrl = window.location.href.split('#')[0];
+  var qrImg = document.getElementById('qr');
+  qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=340x340&margin=8&color=53-39-31&bgcolor=253-249-246&data=' + encodeURIComponent(pageUrl);
+
+  var copyBtn = document.getElementById('copyBtn');
+  var originalLabel = copyBtn.textContent;
+  copyBtn.addEventListener('click', function(){
+    navigator.clipboard.writeText(pageUrl).then(function(){
+      copyBtn.textContent = 'Copiato ✓';
+      setTimeout(function(){ copyBtn.textContent = originalLabel; }, 1800);
+    });
+  });
+</script>
+</body>
+</html>
